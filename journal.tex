@@ -1,0 +1,1456 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathrm{C}}
+\newcommand{\PG}{\mathrm{PG}}
+\hypersetup{pdftitle={A proposed formula for triple covering numbers and projective-plane links in Sch\"onheim-tight coverings},pdfauthor={James Sealtiel}}
+\pdfstringdefDisableCommands{\def\ge{>=}\def\sqrt#1{sqrt(#1)}\def\le{<=}}
+\title{A proposed formula for triple covering numbers\\
+and projective-plane links in Sch\"onheim-tight coverings}
+\author{James Sealtiel\\Independent Researcher, New York, USA}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{Research draft for independent review}\\[3pt]
+\small AI systems developed the proposed proofs under the author's direction.\\
+The author has not independently verified the mathematics.
+\end{center}
+
+\begin{abstract}
+Let $q\ge 4$ be an integer and $r=q^2+q+1$. This paper proposes a proof that every
+``Family B link'' with parameters $m\ge q$---$mr-1$ pairwise
+intersecting subsets of an $r$-set, each of size at least $q+1$,
+each coordinate in exactly $m(q+1)$ of them---has all its
+$(q+1)$-sets (clean sets) equal to lines of a single projective
+plane of order $q$, with at most one line absent (for $q=6$ this
+is vacuous: no such link exists, since no projective plane of
+order $6$ exists). The argument combines a moment bound on bad clean
+intersections, a weighted Caro--Wei distinct-representative
+estimate forcing at least $q^2-1$ pairwise singly-intersecting
+clean representatives, elimination of the exceptional deficiency
+$q+2$ case, and recovery of every clean type, with separate
+pencil and incidence arguments at $q=4,5,6$. Dirty-set
+elimination then gives the full plane-based classification
+H$(q,m)$ for $m\ge q$, $q\ge4$ (vacuous at $q=6$). A direct
+cross-link pair-excess argument yields $\C(qr,r,3)\ge qr+1$ for
+every integer $q\ge4$ (in particular $\C(258,43,3)\ge259$, with no
+exact value claimed at $q=6$); planes of $\PG(3,q)$ give the
+matching upper bound for prime powers, hence
+\[
+\C(q^3+q^2+q,\ q^2+q+1,\ 3)=q^3+q^2+q+1
+\qquad\text{for every prime power }q\ge4,
+\]
+a proposed infinite family in which the Sch\"onheim bound
+$qr$ is not attained. We also record the surrounding structural
+theory: a moment identity, dirty elimination under a blocking
+hypothesis, the linear-case classification for
+$m\ge\lceil(q+1)/2\rceil$, an unconditional large-$m$
+classification at $m=q+(1/2+o(1))\sqrt q$, rigidity and
+concentrated-extras structure, the falsity of H$(2,2)$, and the
+still-open case H$(3,3)$, which would imply
+$\C(39,13,3)=40$ and is not claimed.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering design; Sch\"onheim bound;
+triple covering; projective plane; link; blocking set.
+
+\section{Introduction}
+
+$\C(v,k,3)$ is the minimum number of $k$-subsets (blocks) of a
+$v$-set covering every triple. Sch\"onheim's bound
+\cite{Schonheim1964} is obtained by two counting steps
+(Section~\ref{sec:links}); coverings attaining it were already
+called \emph{admissible} by Sch\"onheim, and equality-case
+analysis, degree forcing, links, and excess counting are classical
+ingredients. This paper studies a two-parameter family in which a
+hypothetical equality covering would have links with
+projective-plane parameters, proves that for $q\ge4$ on and above
+the diagonal those links are forced to be projective-plane-based,
+and deduces an exact infinite family of covering numbers.
+
+Fix integers $q\ge2$, $m\ge2$, put $r=q^2+q+1$, and consider the
+\emph{Family B} parameters
+\[
+v=mr,\qquad k=m(q+1)+1,\qquad t=3.
+\]
+The diagonal $m=q$ gives $(v,k)=(qr,r)$: $(14,7)$, $(39,13)$,
+$(84,21)$, $(155,31)$, $(399,57)$ for $q=2,3,4,5,7$, with
+Sch\"onheim bound $qr$ and a standard construction with $qr+1$
+blocks (Section~\ref{sec:diagonal}). The case $(q,m)=(3,2)$ is
+$(26,9,3)$, Sch\"onheim bound $38$.
+
+\begin{definition}
+A \emph{Family B link} is a family of $mr-1$ pairwise intersecting
+subsets of an $r$-set, each of size at least $q+1$, each coordinate
+in exactly $m(q+1)$ sets. A set of size $q+1$ is \emph{clean},
+larger is \emph{dirty}. Hypothesis H$(q,m)$ asserts every Family B
+link is \emph{projective-plane-based}: some projective plane of
+order $q$ on the coordinates has every set containing a line, the
+extra incidences totalling $q+1$.
+\end{definition}
+
+The total excess $\sum_S(|S|-(q+1))$ of a link equals $q+1$
+(incidence count: $\sum_S|S|=rm(q+1)$ and
+$(mr-1)(q+1)=rm(q+1)-(q+1)$); hence the dirty count $t$ satisfies
+$t\le q+1$, and $t\ne1$ is proved in
+Section~\ref{sec:moment}, so $2\le t\le q+1$. By
+Lemmas~\ref{lem:book}--\ref{lem:link} a Family B link is exactly
+the link of a regular point in a Sch\"onheim-equality Family B
+covering; the classification theorems are stated for abstract
+links.
+
+\subsection{Main results}
+
+\begin{theorem}[Clean classification, principal structural theorem]
+\label{thm:clean}
+Let $q\ge4$ and $m\ge q$ be integers. In every Family B link, all
+clean sets are lines of one projective plane of order $q$ on the
+coordinates, and at most one plane line is absent among the clean
+sets. In particular, if no projective plane of order $q$ exists,
+no such link exists.
+\end{theorem}
+
+\begin{corollary}[H$(q,m)$ on and above the diagonal]
+\label{cor:Hdiag}
+For integers $q\ge4$, $m\ge q$, H$(q,m)$ holds: every set contains
+a line of the plane of Theorem~\ref{thm:clean}, extras totalling
+$q+1$ (vacuously if no plane of order $q$ exists, since then no
+link exists).
+\end{corollary}
+
+\begin{theorem}[Exact infinite family, principal result]
+\label{thm:exact}
+For every integer $q\ge4$, $\C(qr,r,3)\ge qr+1$ where
+$r=q^2+q+1$. For every prime power $q\ge4$,
+\[
+\C(q^3+q^2+q,\ q^2+q+1,\ 3)=q^3+q^2+q+1.
+\]
+\end{theorem}
+
+Examples: $\C(84,21,3)=85$, $\C(155,31,3)=156$,
+$\C(399,57,3)=400$, $\C(584,73,3)=585$, $\C(819,91,3)=820$; at
+$q=6$, $\C(258,43,3)\ge259$ with no exact value claimed. The lower
+bound excludes Sch\"onheim equality ($qr$ blocks) on the whole
+diagonal $q\ge4$; the upper bound is
+the standard $\PG(3,q)$-planes construction.
+
+Surrounding structural results proved here include: a moment
+identity and bound $\Delta\le q(t+1)(r-t-1)$
+(Section~\ref{sec:moment}); dirty elimination under blocking
+(Theorem~\ref{thm:D}); the linear-case classification
+H-linear for $m\ge\lceil(q+1)/2\rceil$
+(Section~\ref{sec:linear}); an unconditional large-$m$
+classification for $m\ge m_0(q)=q+(1/2+o(1))\sqrt q$ with explicit
+thresholds (Section~\ref{sec:hlarge}); rigidity and
+concentrated-extras structure (Section~\ref{sec:rigidity});
+star/cut closing under H$(q,m)$ (Section~\ref{sec:star}); the
+falsity of H$(2,2)$ and the open status of H$(3,3)$
+(Section~\ref{sec:finite}).
+
+\subsection{Established, proposed, and unresolved}
+
+\emph{Established mathematics used:} Sch\"onheim's bound and
+admissible coverings \cite{Schonheim1964}; partial-projective-plane
+completion and uniqueness in the range used here
+\cite{McCarthyVanstone1977,Dow1983}; the $\PG(3,q)$ upper bound;
+weighted Caro--Wei / exponential-clock independent-set estimates;
+elementary blocking-set facts in the spirit of Bruen
+\cite{Bruen1971}. Higher-incidence lower bounds \cite{HorsleySingh2018} evaluate to
+exactly the Sch\"onheim value at the diagonal cases $q=2,3,4$
+checked here, so Theorem~\ref{thm:exact} is not a corollary of
+those evaluations.
+Recent link-classification work \cite{Gippini2026,Celaya2026}
+operates in regimes disjoint from the present diagonal parameters
+(see Section~\ref{sec:literature}).
+
+\emph{Proposed original contributions} (no novelty claim beyond
+the literature review of Section~\ref{sec:literature}; absence of
+a located precedent is not proof of novelty): the
+distinct-representative estimate forcing $R\ge q^2-1$
+representatives at $m=q$, the deficiency-$(q+2)$ elimination, and
+the common-omitted-point recovery and the $q=4,5,6$ pencil and
+incidence arguments giving Theorem~\ref{thm:clean}; the cross-link pair-excess exclusion;
+dirty elimination (Theorem~\ref{thm:D}) in its master-equation
+form; the missing-line theorem and H-linear range; the weighted
+large-$m$ threshold $q+(1/2+o(1))\sqrt q$.
+
+\emph{Unresolved:} the diagonal $q=3$ (in particular
+$\C(39,13,3)=40$ is \textbf{not} claimed; H$(3,3)$ would imply
+it, but the converse implication is not established);
+H$(q,m)$ for $2\le m<q$ in general; multiple-missing-line blocking
+for $2m<q+1$; the small orders below the sufficient thresholds of Section~\ref{sec:hlarge} require separate analysis.
+
+\begin{remark}[Plane-existence caveat]
+Several arguments take an integer $q$ and \emph{produce} a
+projective plane of order $q$ from a link. The correct corollary
+is nonexistence of the link \emph{whenever a projective plane of
+order $q$ does not exist} --- not for every non-prime-power $q$:
+plane existence is open in general (order $12$ unknown;
+Bruck--Ryser--Chowla excludes some orders, order $10$ is excluded
+by computation). Constructions needing a plane or $\PG(3,q)$
+assume $q$ a prime power. ``Projective-plane-based'' never means
+Desarguesian unless stated; only plane axioms are used.
+\end{remark}
+
+\begin{remark}[Classification versus exclusion]
+H$(q,m)$ classifies one link. Excluding a covering needs further
+input: on the diagonal $q\ge4$ the direct argument of
+Section~\ref{sec:diagonal}; in general the star/cut closing of
+Section~\ref{sec:star}, which fails for fixed $q$ and large $m$.
+In particular the large-$m$ classification excludes no covering at
+fixed $q$.
+\end{remark}
+
+\section{Sch\"onheim arithmetic and links}
+\label{sec:links}
+
+Fix $(v,k,3)$, $k>3$. Put $s=\lceil(v-2)/(k-2)\rceil$,
+$\rho=\lceil(v-1)s/(k-1)\rceil$, $b=\lceil v\rho/k\rceil$,
+$E_s=s(k-2)-(v-2)$, $E_{\mathrm{link}}=\rho(k-1)-(v-1)s$,
+$E_{\mathrm{deg}}=kb-v\rho$.
+
+\begin{lemma}[Excess bookkeeping]
+\label{lem:book}
+In any $(v,k,3)$-covering every pair lies in $\ge s$ blocks and
+every point has degree $\ge\rho$; hence there are $\ge b$ blocks.
+If equality $b$ holds, $\sum_x(\deg x-\rho)=E_{\mathrm{deg}}$,
+the number $h$ of exceptional points $(\deg>\rho)$ satisfies
+$h\le E_{\mathrm{deg}}$, and with
+$\mathrm{pointExc}(x)=\sum_{y\ne x}(\mathrm{pairMult}(x,y)-s)$,
+$\mathrm{pointExc}(x)=E_{\mathrm{link}}+(k-1)(\deg x-\rho)$; a
+regular point $(\deg=\rho)$ has
+$\mathrm{pointExc}=E_{\mathrm{link}}$.
+\end{lemma}
+\begin{proof}
+Blocks through a pair $\{x,y\}$ cover all $v-2$ third points, each
+contributing $k-2$, so $(k-2)\mathrm{pairMult}(x,y)\ge v-2$.
+Summing over $y\ne x$,
+$(k-1)\deg x=\sum_y\mathrm{pairMult}(x,y)\ge(v-1)s$. Summing
+degrees, $k\cdot\#\text{blocks}\ge v\rho$. The excess identities
+are rearrangements.
+\end{proof}
+
+\begin{lemma}[Link]
+\label{lem:link}
+At a regular point $x$, the sets
+$S_y=\{\text{blocks through }x,y\}$, $y\ne x$, are $v-1$ pairwise
+intersecting subsets of the $\rho$-set of blocks through $x$, each
+$|S_y|\ge s$, each coordinate in exactly $k-1$ of them,
+$\sum_y(|S_y|-s)=E_{\mathrm{link}}$, and
+$|S_y\cap S_z|$ is the multiplicity of the triple $\{x,y,z\}$.
+\end{lemma}
+\begin{proof}
+Pairwise intersection is a block through $x,y,z$; coordinate degree
+counts the other points of a block through $x$; the excess sum is
+$\rho(k-1)-(v-1)s$.
+\end{proof}
+
+\begin{lemma}[Cut budget]
+\label{lem:cut}
+With $e_{xy}=\mathrm{pairMult}(x,y)-s\ge0$,
+$eIn(x)=\sum_{y\ \mathrm{regular}}e_{xy}$,
+$eOut(x)=\sum_{z\ \mathrm{exceptional}}e_{xz}$, a regular $x$ has
+$eIn(x)+eOut(x)=E_{\mathrm{link}}$ and
+$\sum_{\mathrm{regular}\ x}eOut(x)\le
+hE_{\mathrm{link}}+(k-1)E_{\mathrm{deg}}$.
+\end{lemma}
+\begin{proof}
+The left side counts $e_{xz}$ over regular--exceptional pairs, at
+most $\sum_{z\ \mathrm{exc}}\mathrm{pointExc}(z)
+=hE_{\mathrm{link}}+(k-1)E_{\mathrm{deg}}$ by
+Lemma~\ref{lem:book}.
+\end{proof}
+
+\begin{lemma}[Which symmetric structures can occur]
+\label{lem:D}
+$\rho\le s^2$, and with $a=s^2-\rho$,
+$E_{\mathrm{link}}=s(s+E_s-1)-a(k-1)$.
+\end{lemma}
+\begin{proof}
+$v-1\le s(k-2)+1$ gives
+$\rho\le\lceil s(s(k-2)+1)/(k-1)\rceil\le s^2$ (the fraction is
+$s^2-s(s-1)/(k-1)<s^2$ for $s\ge2$; $s=1$ forces $v\le k$).
+Substitute $v-1=s(k-2)-E_s+1$ in $E_{\mathrm{link}}$.
+\end{proof}
+
+Consequences: an affine-plane link ($\rho=s^2$) forces
+$E_{\mathrm{link}}\ge s(s-1)$, so no affine analogue of the
+mechanism below for $s\ge3$; symmetric $2$-$(\rho,s,\lambda)$,
+$\lambda\ge2$, structures are compatible with small
+$E_{\mathrm{link}}$ only in finitely many small cases; a
+projective-plane link ($s=q+1$, $\rho=q^2+q+1$) is the unique
+symmetric structure compatible with $E_{\mathrm{link}}=O(s)$.
+
+\begin{remark}[Family A guardrail]
+Projective-plane link parameters alone do not exclude equality:
+$E_{\mathrm{link}}=0$ cases attain the bound, e.g.\
+$(27,9,3)=39$, $(64,16,3)=84$ (affine $3$-space parameters),
+$(40,13,3)=40$, $(85,21,3)=85$ in frozen repository data
+(Section~\ref{sec:finite}). Exclusion needs
+$E_{\mathrm{link}}=q+1>0$ plus rigidity.
+\end{remark}
+
+\begin{proposition}[Family B arithmetic]
+For $v=mr$, $k=m(q+1)+1$, $m\ge2$, $q\ge2$: $s=q+1$, $\rho=r$,
+$E_{\mathrm{link}}=q+1$. On the diagonal $m=q$: $k=r$, $b=qr$,
+$E_{\mathrm{deg}}=0$, and every point of a hypothetical equality
+covering is regular.
+\end{proposition}
+\begin{proof}
+$(v-2)/(k-2)$ lies strictly between $q$ and $q+1$:
+$(mr-2)-q(m(q+1)-1)=m+q-2>0$ and
+$(q+1)(m(q+1)-1)-(mr-2)=(m-1)(q-1)>0$; and
+$(v-1)s/(k-1)=r-1/m$, so $\rho=r$;
+$E_{\mathrm{link}}=rm(q+1)-(mr-1)(q+1)=q+1$.
+\end{proof}
+
+A \emph{bad pair} is two clean occurrences meeting in $i$ points,
+$2\le i\le q$; the \emph{linear case} is no bad pairs.
+
+\section{Local excess and the moment identity}
+\label{sec:moment}
+
+\begin{lemma}[Local excess]
+\label{lem:local}
+For a clean occurrence $A$,
+$\sum_{T\ne A}(|A\cap T|-1)=q(m-1)+1$. Hence the multiplicity
+$a_A$ of any clean type satisfies $a_A\le m$.
+\end{lemma}
+\begin{proof}
+$\sum_{T\ne A}|A\cap T|=\sum_{x\in A}(m(q+1)-1)
+=(q+1)(m(q+1)-1)$; subtract $(mr-1)-1$ and simplify using
+$r=q^2+q+1$. Duplicates of $A$ contribute $q$ each.
+\end{proof}
+
+Let $d_x$ be the dirty degree at coordinate $x$;
+$\sum_xd_x=(t+1)(q+1)$, $\bar d=(t+1)(q+1)/r$, clean degree
+$\deg_c(x)=m(q+1)-d_x$, $\lambda^c_{xy}$ the number of clean sets
+containing $x,y$, $h=mr-1-t$ the number of clean occurrences,
+\[
+\Delta=\sum_{\text{ordered clean }S,T}(i-1)(q+1-i),\quad
+i=|S\cap T|,
+\]
+\[
+\mathrm{Var}\Lambda=\sum_x\sum_{y\ne x}
+\bigl(\lambda^c_{xy}-\deg_c(x)/(q+1)\bigr)^2.
+\]
+
+\begin{theorem}[Moment identity]
+$\Delta+\mathrm{Var}\Lambda
+=\frac{r}{q+1}\sum_x(d_x-\bar d)^2$, in particular independent of
+$m$. $\Delta=0$ iff the link is linear; each unordered bad pair
+contributes $2(i-1)(q+1-i)\ge2(q-1)$ to $\Delta$.
+\end{theorem}
+\begin{proof}
+Ordered clean pairs: $\sum|S\cap T|=\sum_x\deg_c(x)^2$. Also
+$\sum_x\sum_{y\ne x}(\lambda^c_{xy})^2
+=\sum_{S,T}|S\cap T|(|S\cap T|-1)$, and for fixed $x$,
+$\sum_{y\ne x}\lambda^c_{xy}=q\deg_c(x)$ over $r-1=q(q+1)$ terms
+with mean $\deg_c(x)/(q+1)$, so
+$\sum_{y\ne x}(\lambda^c_{xy})^2
+=\sum_{y\ne x}(\lambda^c_{xy}-\deg_c(x)/(q+1))^2
++q\deg_c(x)^2/(q+1)$. Writing
+$(i-1)(q+1-i)=-i^2+(q+2)i-(q+1)$ and summing gives
+$\Delta+\mathrm{Var}\Lambda
+=\frac{r}{q+1}\sum_x\deg_c(x)^2-(q+1)h^2
+=\frac{r}{q+1}\sum_x(\deg_c(x)-\overline{\deg_c})^2$, and
+$\deg_c(x)-\overline{\deg_c}=-(d_x-\bar d)$.
+\end{proof}
+
+\begin{corollary}[$\Delta$ bounds]
+\label{cor:Delta}
+$t\ne1$; $\Delta\le q(t+1)(r-t-1)
+\le\Delta_{\max}(q):=q(q+2)(q^2-1)$.
+\end{corollary}
+\begin{proof}
+Integrality: $\lambda^c_{xy}$ is an integer with row mean
+$m-d_x/(q+1)$, so
+$\mathrm{Var}\Lambda\ge\sum_x q\,d_x(q+1-d_x)/(q+1)$ (row $x$ has
+$q(q+1)$ integer terms with sum $q\deg_c(x)$; variance is
+minimized by $qd_x$ terms equal to $m-1$ and the rest equal to
+$m$; $d_x\le t\le q+1$), hence
+$\Delta\le(q+1)[\sum_xd_x^2-(t+1)(t+q+1)]$. For $t=1$,
+$d_x\in\{0,1\}$ and $\sum d_x=2(q+1)$, giving $\Delta<0$,
+impossible; so $2\le t\le q+1$.
+Symmetry sharpening: the pair $(x,y),(y,x)$ in
+$\mathrm{Var}\Lambda$ shares the integer $\lambda^c_{xy}$ with
+means $m-d_x/(q+1)$, $m-d_y/(q+1)$; minimizing over the integer
+gives $\mathrm{Var}\Lambda\ge\sum_{x<y}g(d_x,d_y)$ with
+$g(a,b)=\min\{a^2+b^2,(q+1-a)^2+(q+1-b)^2\}/(q+1)^2$. Using
+$\sum_{x<y}(d_x-d_y)^2=r\sum_x(d_x-\bar d)^2$,
+$\Delta\le\sum_{x<y}\varphi(d_x,d_y)$,
+$\varphi(a,b)=(a-b)^2/(q+1)-g(a,b)$, and the pairwise inequality
+\[
+\varphi(a,b)\le
+-\frac{a^2+b^2}{(q+1)^3}-\frac{2qab}{(q+1)^2}
++\frac{r(a+b)}{(q+1)^2},\qquad a,b\in[0,q+1],
+\]
+($\varphi$ is the maximum of two quadratics; each branch
+rearranges, after multiplying by $(q+1)^3$, to
+$r[a^2-(q+1)a]+r[b^2-(q+1)b]-2(q+1)ab\le0$ or the same with
+$a\mapsto q+1-a$, $b\mapsto q+1-b$, both $\le0$ on $[0,q+1]$).
+Summing over pairs, $\sum_xd_x^2$ cancels exactly
+($\sum_{x<y}(a^2+b^2)=(r-1)\sum d_x^2$,
+$\sum_{x<y}ab=(S^2-\sum d_x^2)/2$, $S=(t+1)(q+1)$,
+$r-1=q(q+1)$), leaving $\Delta\le q(t+1)(r-t-1)$, maximized at
+$t=q+1$ since the increments $r-2s-1\ge(q-2)(q+1)\ge0$ for
+$s\le q+1$.
+\end{proof}
+
+Balanced dirty degrees still permit $O(q)$ bad pairs on the
+diagonal; moment counting alone never excludes one bad pair. The
+next section supplies the missing input.
+
+\section{Clean classification for $q\ge4$, $m\ge q$}
+\label{sec:clean}
+
+This section proves Theorem~\ref{thm:clean}. Throughout $m\ge q$,
+$h=mr-1-t$ is the number of clean occurrences, $2\le t\le q+1$.
+The distinct-representative estimate and the completion setup are
+common to all $q\ge2$; completion and clean recovery are then
+proved for $q\ge7$, and separately for $q=5$, $q=4$, and $q=6$
+(Section~\ref{sec:threshold}).
+
+\subsection{Distinct representatives}
+
+Form a graph on distinct clean types, adjacent when they meet in
+at least two points. Write $a_A$ for the multiplicity of type $A$
+($a_A\le m$ by Lemma~\ref{lem:local}), $b_A$ for the sum of
+neighboring multiplicities,
+$B_A=\sum_{\text{neighbor occurrences }T}(|A\cap T|-1)$, and
+$F_A=\sum_{\text{dirty }T}(|A\cap T|-1)\ge0$. Lemma~\ref{lem:local}
+applied to an occurrence of $A$ gives
+$q(a_A-1)+B_A+F_A=q(m-1)+1$ (duplicates contribute $q$ each,
+non-neighbor clean types contribute $0$), i.e.
+\begin{equation}
+qa_A+B_A+F_A=qm+1. \label{eq:type}
+\end{equation}
+Each ordered neighboring pair of occurrences with intersection
+$i\ge2$ contributes $q+1-i$ to $\sum_Aa_A(qb_A-B_A)$ and
+$(i-1)(q+1-i)\ge q+1-i$ to $\Delta$; ordinary and duplicate pairs
+contribute $0$ to $\Delta$. Hence, with
+$D=\Delta_{\max}(q)=q(q+2)(q^2-1)$ and
+Corollary~\ref{cor:Delta},
+\[
+\sum_Aa_A(qb_A-B_A)\le\Delta\le D.
+\]
+Substituting \eqref{eq:type} and dropping
+$\sum_Aa_AF_A\ge0$,
+\begin{equation}
+q\sum_Aa_A(a_A+b_A)\le(qm+1)h+D. \label{eq:denom}
+\end{equation}
+
+Give each type an independent exponential clock of rate $a_A$ and
+retain each type that rings first in its closed neighborhood.
+Retained types form an independent set, type $A$ is retained with
+probability $a_A/(a_A+b_A)$ (the neighbor rate sum is $b_A$), so a
+maximum independent family of types has size
+\[
+R\ge\sum_A\frac{a_A}{a_A+b_A}
+\ge\frac{h^2}{\sum_Aa_A(a_A+b_A)}
+\ge\frac{qh^2}{(qm+1)h+D},
+\]
+the middle step being Cauchy--Schwarz (Titu's lemma) with
+$\sum_Aa_A=h$, the last by \eqref{eq:denom}. The final fraction
+increases with $h$, and $h\ge H:=mr-q-2$ since $t\le q+1$. With
+$u=m-q\ge0$, clearing denominators gives the polynomial identity
+\begin{align}
+&qH^2-(q^2-2)\bigl((qm+1)H+D\bigr) \nonumber\\
+&\qquad=(2q^4+4q^3-2q^2-4)
++(2q^5+6q^4+3q^3-q^2-6q+2)u
++qr(q+3)u^2, \label{eq:poly}
+\end{align}
+all of whose coefficients are positive for $q\ge2$ (the constant
+term is $2(q-1)(q^3+3q^2+2q+2)$). Hence
+$R>q^2-2$, and since $R$ is an integer,
+\begin{equation}
+R\ge q^2-1. \label{eq:R}
+\end{equation}
+Note this step needs only $q\ge2$, $m\ge q$. Henceforth
+``representatives'' means a maximum independent family of $R$
+clean types; they meet pairwise in exactly one point
+(independence gives intersection $<2$, pairwise intersecting
+gives $\ge1$), and $R\le r$ by counting point pairs (each
+representative contains $\binom{q+1}{2}$ of the $\binom r2$
+pairs).
+
+\subsection{Completion and the deficiency $q+2$ case ($q\ge7$)}
+
+Write $s=r-R\le q+2$ by \eqref{eq:R}, and
+$f_p=q+1-\deg_R(p)\ge0$ (representatives through $p$ are otherwise
+disjoint, so $q\deg_R(p)\le r-1=q(q+1)$). Counting incidences and
+intersecting representative pairs,
+\begin{equation}
+\sum_pf_p=s(q+1),\qquad
+\sum_pf_p(f_p-1)=s(s-1),\qquad
+\sum_{p\in L}f_p=s\ \text{for every representative }L.
+\label{eq:def}
+\end{equation}
+If some $f_p=1$, the $q$ representatives through $p$ cover
+$q^2+1$ points, leaving $q$ points uncovered; those points
+together with $p$ form a set meeting every representative exactly
+once (representatives through $p$ only at $p$; a representative
+avoiding $p$ meets the $q$ representatives through $p$ in $q$
+distinct covered points, so its remaining point is uncovered).
+Adjoin this line and iterate. Whenever $1\le s\le q+1$ some
+$f_p=1$: otherwise $f_p(f_p-1)\ge f_p$ pointwise gives
+$s(s-1)\ge s(q+1)$ by \eqref{eq:def}, impossible. Thus completion
+to a projective plane ($r$ lines pairwise meeting once, point
+pairs covered exactly once by counting) follows unless initially
+$s=q+2$ and no deficiency equals $1$.
+
+In that exceptional case equality in
+$\sum f_p(f_p-1)=\sum f_p$ forces $f_p\in\{0,2\}$ for all $p$
+(since $f(f-1)>f$ for $f\ge3$). Some clean type $T$ lies outside
+the representatives, since
+$h\ge mr-q-2>m(q^2-1)=mR$ (as $R=q^2-1$ here and
+$mq+2m>q+2$), while each representative type has multiplicity at
+most $m$. Maximality gives a representative $L$ with
+$j=|T\cap L|\in[2,q]$ ($j=q+1$ would give $T=L$). For every
+$p\in L\setminus T$, the other $q-f_p$ representatives through
+$p$ meet $T$ in distinct points outside $L$: a common point $z$
+would put $p,z$ in two representatives, and $z\notin L$ since a
+representative other than $L$ meets $L$ only at $p\notin T$.
+Hence $q-f_p\le|T\setminus L|=q+1-j$, i.e.\ $f_p\ge j-1\ge1$, so
+$f_p=2$ and $j\le3$. But then by \eqref{eq:def},
+\[
+q+2=\sum_{p\in L}f_p\ge2(q+1-j)\ge2(q-2)>q+2,
+\]
+a contradiction for $q\ge7$ ($2(q-2)>q+2\iff q>6$). Therefore the
+representatives complete to a projective plane of order $q$.
+(This is the first of exactly two places where $q\ge7$ is used;
+at $q=6$ the inequality is an equality.)
+
+\subsection{Recovering every clean type ($q\ge7$)}
+
+In the completed plane every clean type meets every representative
+(pairwise intersecting), so it misses at most the $s\le q+2$
+adjoined lines. Suppose $T$ is clean and not a plane line. A line
+$L$ containing $j$ points of $T$, $2\le j\le q$, forces at least
+$(q+1-j)(j-1)$ missed lines: through each of the $q+1-j$ points
+$p\in L\setminus T$, at most $q+1-j$ of the other $q$ lines
+through $p$ can hit $T$ (only via points of $T\setminus L$), so
+at least $j-1$ lines through $p$ miss $T$, and missed lines
+counted at different points of $L$ are distinct (a common missed
+line through two points of $L$ would be $L$, which hits $T$).
+For $3\le j\le q-1$ this bound is at least $2(q-2)>q+2$ for
+$q\ge7$, since
+$(q+1-j)(j-1)-2(q-2)=(j-3)(q-1-j)\ge0$ (the second use of
+$q\ge7$). If every secant has size two, the number of missed
+lines is
+\[
+r-\binom{q+1}{2}-(q+1)=\frac{q(q-1)}2>q+2\qquad(q\ge7),
+\]
+counting $\binom{q+1}{2}$ secants and $q+1$ tangents as the lines
+hitting $T$. The remaining possibility is a $q$-secant:
+$T=(L\setminus\{P\})\cup\{Y\}$ with $Y\notin L$, missing exactly
+the $q-1$ lines through $P$ other than $L$ and $PY$ (any line not
+through $P$ meets $L$ in a point of $T$).
+
+Two such nonlines with different omitted points $P_1\ne P_2$ miss
+together at least $2(q-1)-1=2q-3>q+2$ distinct lines (the only
+possible common missed line is $P_1P_2$), all among the at most
+$q+2$ adjoined lines: impossible for $q\ge7$. Hence every clean
+nonline omits the same point $P$. Only two plane lines through
+$P$ meet the first nonline, namely $L$ and $PY$; clean lines
+through $P$ other than these miss that nonline and cannot occur,
+and clean nonlines omit $P$. So at most $2m$ clean occurrences
+contain $P$ (multiplicity at most $m$ per type), and even with
+dirty occurrences the coordinate degree gives
+\[
+m(q+1)\le2m+t\le2m+q+1,
+\]
+impossible for $m\ge q\ge7$. Thus all clean sets are plane lines.
+Finally the total clean multiplicity deficit is
+$\sum_\ell(m-a_\ell)=mr-h=t+1\le q+2<2m$, so at most one plane
+line is absent. This proves Theorem~\ref{thm:clean}. \qed
+
+
+\subsection{Threshold cases $q=5$, $q=4$, and $q=6$}
+\label{sec:threshold}
+
+Common inputs, from the representative estimate and completion
+setup above (valid for $q\ge2$, $m\ge q$): a maximum independent
+family of $R\ge q^2-1$ representatives, $s=r-R\le q+2$, deficiency
+identities \eqref{eq:def}, adjoining at deficiency one, and the
+exceptional case only when $s=q+2$ with all $f_p\in\{0,2\}$.
+After completion, let $S$ be the set of $s$ missing (adjoined)
+lines and $f(P)$ the number of missing lines through $P$, so
+$f(P)=q+1-\deg_R(P)$. Every clean type meets every representative,
+so its missed plane lines lie in $S$. A clean plane line equal to
+a missing line would be independent of all representatives,
+contradicting maximality; hence clean plane lines are
+representatives, of multiplicity at most $m$ each. A nonline whose
+maximum secant has size $j$ misses at least $(q+1-j)(j-1)$ lines
+(the counting argument of the $q\ge7$ recovery); if every secant
+has size two it misses $q(q-1)/2$ lines; a $q$-secant nonline
+(near-line $(L\setminus\{P\})\cup\{Y\}$) misses exactly $q-1$
+lines, concurrent at $P$. \emph{Pencil principle:} a clean nonline
+containing $P$ misses all its missed lines outside the pencil
+through $P$ (a line through $P$ hits it), so its missed count is
+at most $|S|-f(P)$; if its missed lower bound exceeds that, no
+clean nonline contains $P$ and the coordinate degree at $P$ is at
+most $(q+1-f(P))m+t$, with $t\le q+1$ dirty occurrences. In each
+case below, once all clean sets are plane lines, the deficit
+$t+1\le q+2<2m$ gives at most one absent line, completing
+Theorem~\ref{thm:clean} for that $q$.
+
+\paragraph{$q=5$, $m\ge5$.}
+Completion: the exceptional case $s=7$ with $f_p\in\{0,2\}$ would
+give $\sum_{p\in L}f_p=7$ for a representative $L$ by
+\eqref{eq:def}, a sum of evens equal to an odd number,
+impossible. Otherwise deficiency-one adjoining completes the
+plane; $s\le7$. A nonline misses at least $4$ lines (secants
+$j=5$: $4$; $j=3,4$: $6$; cap: $10$), and a nonline with no
+$5$-secant misses at least $6$. If $f(P)\ge4$, a clean nonline
+through $P$ would miss at least $4$ lines outside the pencil,
+with at most $7-4=3$ available; so none exists and
+$6m\le2m+t\le2m+6$, false for $m\ge5$. Hence $f\le3$ everywhere,
+eliminating near-lines, whose $4$ missed lines are concurrent at
+the omitted point. Every remaining nonline misses at least $6$
+lines; if one exists, two of its missed lines meet at a point
+$P$ with $f(P)\ge2$, and a clean nonline through $P$ would miss
+at least $6$ lines outside the pencil with at most $7-2=5$
+available; so none exists and $6m\le4m+6$, false for $m\ge5$.
+All clean sets are plane lines.
+
+\paragraph{$q=4$, $m\ge4$: exceptional case $s=6$.}
+Here $R=15$, $f_p\in\{0,2\}$, $\sum f_p=30$: fifteen points with
+$f=2$, six with $f=0$. A representative (size $5$,
+$\sum_Lf=6$) has exactly two zeros and three twos. A clean
+nonrepresentative type $T$ exists ($h>m(q^2-1)$ as before) and
+maximality gives a representative secant $L$,
+$j=|T\cap L|\in[2,4]$; for $p\in L\setminus T$ the other
+$q-f(p)$ representatives through $p$ meet $T$ in distinct points
+outside $L$, so $f(p)\ge j-1$. Thus $j\le3$ and both zeros of $L$
+lie in $T$. For $x\in T$ with $f(x)=2$: the three representatives
+through $x$ each contain two zeros, six zero incidences, all
+distinct, partitioning the six zeros into three pairs. The zeros
+of $T$ are a union of these pairs (if $T$ contains $x$ and one
+zero of a pair, that pair's representative is a secant of $T$,
+so both its zeros lie in $T$). Exactly two zeros would make them
+one pair, and each of the three remaining points of $T$ would lie
+on the representative joining that pair, giving a secant of size
+$5$, contradicting $j\le3$. Hence $T$ contains at most one point
+with $f=2$. Counting incidences on the fifteen $f=2$
+coordinates: total degree $75m$; representatives contribute at
+most $15\cdot3\cdot m=45m$; dirty sets contribute total incidence
+$\sum|S|=(q+1)t+(q+1)\le30$; clean nonrepresentatives must supply
+at least $30m-30$ incidences, each occurrence at most one, but
+$h=21m-1-t<21m$ and $30m-30>21m$ for $m\ge4$: contradiction.
+Completion therefore holds.
+
+\paragraph{$q=4$, $m\ge4$: completed-plane recovery.}
+Now $s\le6$. A nonline misses at least $3$ lines; a near-line
+($j=4$) misses exactly $3$, concurrent; otherwise at least $4$
+($j=3$ bound $4$, cap $6$). If $f(P)\ge4$, the pencil principle
+gives $5m\le m+t\le m+5$, false for $m\ge4$; so $f\le3$.
+
+If $f(A)=3$ for some $A$: a clean nonline through $A$ exists
+(otherwise degree $5m\le2m+5$). It misses at least $3$ lines
+outside $A$'s pencil, with at most $s-3\le3$ available, so
+$s=6$, it misses exactly the other three missing lines, and it is
+a near-line omitting their concurrency point $B$. The missing
+lines split into triples through $A$ and through $B$. The three missed lines avoid $A$, so $B\ne A$.
+If $AB$ were missing, it would be a fourth missing line through
+$B$, contrary to $f(B)\le3$. Thus $AB$ is a representative. A near-line missing the $B$-triple has base line
+and join $BY$ equal to the two non-missing lines through $B$,
+namely $AB$ and one other line $N$. Since $A\notin N$, a near-line
+through $A$ with base $N$ must add $A$ itself. This is a unique type of
+multiplicity at most $m$. Degree at $A$ gives at least $3m-5$
+near-line occurrences through $A$ (two representatives through
+$A$ contribute at most $2m$, dirty at most $5$), hence at least
+$2m-5$ of them $AB$-based. Symmetrically at least $2m-5$
+$AB$-based near-lines contain $B$ and omit $A$. The two groups
+are disjoint, giving at least $4m-10$ $AB$-based near-line
+occurrences, each meeting $AB$ in $4$ points, excess $3$ over
+one. But total excess
+$\sum_{\mathrm{occ}}(|S\cap AB|-1)=5\cdot5m-(21m-1)=4m+1$, every
+term nonnegative since every occurrence meets the representative
+$AB$, and $3(4m-10)>4m+1$ for $m\ge4$: contradiction.
+
+If $f\le2$ everywhere: near-lines are impossible (their missed
+triple is concurrent, forcing $f=3$ at the omitted point), so
+nonlines miss at least $4$ lines. If a nonline exists then
+$s\ge4$, and two missing lines meet at a point with $f\ge2$,
+hence $f=2$. Such a point $P$ has a clean nonline through it
+(otherwise $5m\le3m+5$), missing at least $4$ lines outside the
+pencil with $s-2$ available, forcing $s=6$. Six missing lines
+with no triple concurrency have fifteen pairwise intersections:
+fifteen points with $f=2$, six with $f=0$. A clean nonline
+through an $f=2$ point $P$ misses exactly the other four missing
+lines and contains no second $f=2$ point $Q$ (at least one of
+$Q$'s two missing lines does not pass through $P$, hence is
+missed, but it passes through $Q$ in the nonline,
+contradiction). The incidence count of the exceptional case
+applies verbatim: at least $30m-30$ required, fewer than $21m$
+available. Contradiction. All clean sets are plane lines.
+
+\paragraph{$q=6$, $m\ge6$ (vacuous).}
+Exceptional case $s=8$: $R=35$, $f_p\in\{0,2\}$, $\sum f_p=56$:
+twenty-eight points with $f=2$, fifteen with $f=0$. A
+representative (size $7$, $\sum_Lf=8$) has three zeros and four
+twos. A clean nonrepresentative $T$ has a representative secant
+with $j\le3$ (else outside points have $f\ge3$), all three zeros
+of the secant lie in $T$, and $j=3$ exactly. Moreover $T$
+contains no point $x$ with $f(x)=2$: for a zero $z\in T$, the
+seven representatives through $z$ ($\deg_R(z)=7$), each with four
+twos, cover the $28$ twos exactly once, so some representative
+joins $x$ and $z$; it is a secant of $T$ containing $x$ and its
+three zeros, $j\ge4$, contradiction. Clean nonrepresentatives
+thus contribute nothing to $f=2$ coordinates, whose total degree
+is $28\cdot7m=196m$, while representatives contribute at most
+$35\cdot4\cdot m=140m$ and dirty sets total incidence at most
+$(q+1)(q+2)=56$; $196m\le140m+56$ is impossible for $m\ge6$.
+Completion holds. Pencil recovery: $s\le8$; a nonline misses at
+least $5$ lines ($j=6$: $5$; $j=3,5$: $8$; $j=4$: $9$; cap $15$),
+and with no $6$-secant at least $8$. If $f(P)\ge5$, the pencil
+principle gives $7m\le2m+7$, false for $m\ge6$; so $f\le4$,
+eliminating near-lines ($5$ concurrent missed lines). A
+remaining nonline misses at least $8$ lines; two missed lines
+meet at $P$ with $f(P)\ge2$, and the pencil principle gives
+$7m\le5m+7$, false for $m\ge6$. All clean sets would be lines of
+a projective plane of order $6$; no such plane exists, so no
+Family B link with $q=6$, $m\ge6$ exists and H$(6,m)$ holds
+vacuously. The diagonal exclusion $\C(258,43,3)\ge259$ follows
+in Section~\ref{sec:diagonal}; no exact value is claimed.
+
+This completes Theorem~\ref{thm:clean} for $q\ge4$. \qed
+
+\section{Dirty elimination, missing line, and rigidity}
+\label{sec:dirty}
+
+Fix a projective plane of order $q$ on the coordinates (any plane,
+not necessarily Desarguesian). A set containing no line is
+\emph{non-line}; $k$ counts non-line sets with multiplicity,
+sizes $q+1+a_i$, $A=\sum a_i$. Assign each line-based set one
+contained \emph{base line}; $n_L$ is the number based on $L$,
+$\delta_L=m-n_L$, so $\sum_L\delta_L=k+1$. Let $E$ be the total
+extra incidences of line-based sets, $E+A=q+1$; $e_p$ the extra
+incidences at $p$; $X_L=\sum_{p\in L}e_p$;
+$Y_L=\sum_i|S_i\cap L|$.
+
+\begin{lemma}[Master equation]
+$qn_L+X_L+Y_L=mq+1+k$, i.e.\ $X_L+Y_L=1+k+q\delta_L$ for every
+line $L$.
+\end{lemma}
+\begin{proof}
+Sum coordinate degrees over $L$: $(q+1)m(q+1)$. Line-based sets
+contribute $(mr-1-k)+qn_L$ (base line $L$ meets $L$ in $q+1$
+points, other base lines in $1$) plus extras $X_L$; non-line sets
+contribute $Y_L$. Simplify with $r=q^2+q+1$.
+\end{proof}
+
+The \emph{blocking hypothesis} (B) is that every non-line set
+meets every line.
+
+\begin{theorem}[Dirty elimination]
+\label{thm:D}
+Under \textup{(B)}, $k=0$: every set contains a plane line. No
+condition on $m$ beyond the link parameters; $q\ge2$.
+\end{theorem}
+\begin{proof}
+A non-line blocking set $S$, $|S|=q+1+a$, meets a line $L$ in at
+most $a+1$ points: choose $p\in L\setminus S$ (exists, else
+$L\subseteq S$); the $q$ other lines through $p$ meet $S$ outside
+$L$ in distinct points, so $|S\setminus L|\ge q$. Hence
+$Y_L\le A+k$ and $X_L\le E$, so $X_L+Y_L\le q+1+k$ and
+$\delta_L\le1$; (B) gives $Y_L\ge k$, so $\delta_L\ge0$. Thus
+$\delta_L\in\{0,1\}$ with exactly $k+1$ deficient lines
+($\delta_L=1$). At a deficient line equality holds throughout:
+$X_L=E$ and $|S_i\cap L|=a_i+1$ for every non-line $S_i$. At an
+ordinary line, $s_L:=|S\cap L|\le2$ for each non-line $S$, since
+$Y_L\ge(k-1)+s_L$ (other non-line sets meet $L$ by (B)) and
+$Y_L\le X_L+Y_L=1+k$. Fix a non-line $S$, $|S|=q+1+a$. Counting
+point and ordered-pair incidences of $S$ with lines,
+$\sum_Ls_L=(q+1)(q+1+a)$ and
+$\sum_Ls_L(s_L-1)=(q+1+a)(q+a)$, so
+$\sum_L(s_L-1)(s_L-2)=q(q-1)+a(a-1)$. Ordinary lines contribute
+$0$ ($s_L\in\{1,2\}$); the $k+1$ deficient lines contribute
+$a(a-1)$ each. Hence $ka(a-1)=q(q-1)$ for every non-line $S$. So
+all $a$ are equal, $a\ge2$, and $ka\le A\le q+1$. Geometrically
+$a\le q-1$: at a deficient line $|S\cap L|=a+1\le q$ since
+$L\not\subseteq S$. This step is essential: $a=q$, $k=1$ survives
+the budget arithmetic. Contradiction: $q=2$ needs $a\ge2$ and
+$a\le1$; $q\ge3$ gives
+$ka(a-1)\le(q+1)(q-2)=q(q-1)-2<q(q-1)$. So $k=0$.
+\end{proof}
+
+Sources of (B): (i) all lines occur as link sets, when pairwise
+intersecting gives (B) immediately; (ii) the missing-line theorem
+below (exactly one line absent); (iii) the large-$m$ argument of
+Section~\ref{sec:hlarge}, where (B) is reached through the linear
+case. In particular Theorem~\ref{thm:clean} plus (i)/(ii) prove
+Corollary~\ref{cor:Hdiag}.
+
+\begin{theorem}[Missing line]
+\label{thm:missing}
+In the linear case with representatives completing to a plane and
+at most one line absent ($R\in\{r-1,r\}$), $m\ge2$, blocking
+\textup{(B)} holds; hence by Theorem~\ref{thm:D} the link is
+plane-based.
+\end{theorem}
+\begin{proof}
+For $R=r$ every line occurs clean and (B) is immediate. Let
+$R=r-1$, $Q$ the missing line; every $L\ne Q$ occurs clean, clean
+sets are copies of representatives, non-line sets are dirty
+($a_T\ge1$), $k\le A$, and every set meets every $L\ne Q$. Suppose
+a non-line $S$ of excess $a\ge1$ misses $Q$; notation as above.
+\begin{enumerate}
+\item $|T\cap Q|\le a_T+1$ for every non-line $T$: pick
+$p\in Q\setminus T$; the $q$ lines through $p$ other than $Q$
+occur clean and $T$ meets each outside $Q$ in distinct points,
+so $|T\setminus Q|\ge q$.
+\item $\delta_Q\le0$: $Y_Q\le A+k-(a+1)$ ($S$ contributes $0$
+against its bound $a+1$), $X_Q\le E$, and the master equation at
+$Q$ gives $1+k+q\delta_Q\le q+k-a$, so $q\delta_Q\le q-a-1\le q-2$.
+\item $E\ge n_Q$ and $X_Q\le E-n_Q$: each $Q$-based occurrence
+meets $S$ only via an extra point in $S$; extras in $S$ and in
+$Q$ have disjoint support.
+\item $k\le q-1$ and $\delta_Q=0$: $k\le A=q+1-E\le q+1-m\le q-1$
+using $E\ge n_Q\ge m$ from (2)--(3). If $\delta_Q\le-1$ then
+$E\ge n_Q=m-\delta_Q$ gives $k\le q-m\le q-2$, but
+$0\le X_Q+Y_Q=1+k+q\delta_Q$ gives $k\ge q-1$, contradiction. So
+$\delta_Q=0$, $n_Q=m$, $X_Q\le E-m$, $E\ge m\ge2$.
+\item $a\le q-m-1$: master equation at $Q$ with (2)--(4):
+$1+k\le E-m+A+k-(a+1)=q-m+k-a$. In particular a missed set needs
+$m\le q-2$.
+\item No missed non-line set contains a full affine line
+$\ell=L_0\setminus Q$: repeating (5) for any missed $T$ gives
+$a_T\le q-m-1$, but $\ell\subseteq T$ forces $T$ to meet the
+other $q-1$ parallels outside $\ell$, so $|T|\ge2q-1$,
+$a_T\ge q-2>q-m-1$ for $m\ge2$.
+\item $|T\cap L|\le a_T+1$ for all non-line $T$ and lines $L$:
+$L=Q$ is (1). For $L\ne Q$, if some $p\in L\setminus(T\cup Q)$
+exists, the $q$ lines through $p$ other than $L$ occur clean and
+$T$ meets each outside $L$, giving $|T\setminus L|\ge q$.
+Otherwise $T\supseteq L\setminus Q$: if $T$ misses $Q$ this
+contradicts (6); if $T$ meets $Q$ then $L\cap Q\notin T$ (else
+$L\subseteq T$), $|T\cap L|=q$, and meeting the $q-1$ parallels
+in their affine parts gives $|T|\ge2q$, $a_T\ge q-1$, so
+$|T\cap L|=q\le a_T+1$.
+\item Deficiencies: $L\ne Q$ has $Y_L\ge k$, so $\delta_L\ge0$;
+$\delta_Q=0$; (7) gives $\delta_L\le1$ everywhere. Exactly $k+1$
+deficient lines, all $\ne Q$.
+\item Since the missed set $S$ exists, $k\ge1$, so there are at
+least two deficient lines. Extras concentrate at one point
+$P\notin Q$: a deficient
+$L$ has $X_L=E$ (equality in $X_L+Y_L=E+(A+k)$), so all extras lie
+on every deficient line; two deficient lines meet in one point
+$P$; $E\ge2$ so the support is nonempty; $P\notin Q$ since
+$X_Q\le E-m<E$.
+\item Contradiction: an ordinary $L\ne Q$ has $X_L\le1$
+($X_L+Y_L=1+k$, $Y_L\ge k$), but every line through $P$ has
+$X_L\ge e_P=E\ge m\ge2$, so all $q+1$ lines through $P$ are
+deficient: $k+1\ge q+1$, contradicting $k\le q-1$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Boundary cases: $m=2$ is sharp in steps 4, 6, 10. All counts are
+occurrence-wise; the base assignment is arbitrary and fixed, the
+conclusion assignment-independent.
+
+\subsection{Rigidity and concentrated extras}
+\label{sec:rigidity}
+
+Assume the link is plane-based, base assignment fixed, $n(l)$ base
+multiplicities, $e_p$ extra incidences, $\sum e_p=q+1$.
+
+\begin{lemma}[Rigidity]
+$qn(l)+\sum_{p\in l}e_p=mq+1$ for every line $l$. Hence
+$n(l)\in\{m-1,m\}$; exactly one deficient line $L_0$ (under the
+fixed assignment) has $n(L_0)=m-1$, $\sum_{p\in L_0}e_p=q+1$;
+other lines have $n(l)=m$, $\sum_{p\in l}e_p=1$; extras lie only
+on $L_0$ with $e_p=1$ for $p\in L_0$.
+\end{lemma}
+\begin{proof}
+Master equation with $k=0$, $Y_L=0$. $\sum_{p\in l}e_p\le q+1$
+forces $n(l)\ge m-1$; $n(l)\ge m+1$ gives $qn(l)\ge mq+q>mq+1$.
+Counting $\sum_ln(l)=mr-1$ gives exactly one deficient line.
+Extras: $\sum_{p\in L_0}e_p=q+1=\sum_pe_p$ kills extras off
+$L_0$; a line $l\ne L_0$ meets $L_0$ in one point $p$ and has
+extra sum $1$, so $e_p=1$.
+\end{proof}
+
+Line-based classification does not imply $q+1$ dirty sets with one
+extra each. The correct statement:
+
+\begin{theorem}[Concentrated extras]
+Under rigidity, no dirty set is based on $L_0$; every dirty set is
+based on $l\ne L_0$ with extras in $L_0\setminus\{l\cap L_0\}$;
+extra groups partition $L_0$; dirty excesses form a partition of
+$q+1$ into parts $\le q$; dirty count $t\in[2,q+1]$. Conversely
+every partition of $q+1$ into parts $\le q$ is realizable in any
+projective plane of order $q$, any $m\ge2$; attainable dirty
+counts are exactly $2,\dots,q+1$.
+\end{theorem}
+\begin{proof}
+Necessity is rigidity bookkeeping: extras partition $L_0$ since
+$e_p=1$ there; a dirty set based on $l$ cannot use $l\cap L_0$ as
+an extra, so its excess is at most $q$. Sufficiency: partition
+$L_0$ into groups $G_j$ of the prescribed sizes; choose distinct
+base lines $l_j\ne L_0$ with $l_j\cap L_0\notin G_j$, chosen
+greedy largest-first. This succeeds: for a group of size $s$ the
+eligible lines number $q(q+1-s)$, while previously chosen groups
+have size at least $s$ and total size at most $q+1-s$, so at most
+$(q+1-s)/s<q(q+1-s)$ lines have been used (for $s\le q$;
+$s=q+1$ does not occur). Start with $m$ copies of each line, delete one $L_0$
+copy, add $G_j$ to one copy of $l_j$. Degrees: $p\in L_0$ loses
+one and gains one; $p\notin L_0$ unchanged; degree $m(q+1)$
+everywhere; $mr-1$ sets, excess $q+1$, pairwise intersecting.
+\end{proof}
+
+Assignment ambiguity: a dirty set containing two lines has excess
+exactly $q$ and equals $L_0\cup L_1$; the partition is forced to
+$(q,1)$; reassigning it transfers deficiency between $L_0$ and
+$L_1$. The dirty excess partition is intrinsic; a deficient line
+exists and is unique except in partition $(q,1)$, where there are
+exactly two choices. Extra incidences are counted per incidence,
+not per dirty set.
+
+\section{The exact diagonal family}
+\label{sec:diagonal}
+
+The proposed proof of Theorem~\ref{thm:exact} proceeds directly from the clean
+classification, without the general star/cut machinery.
+
+Suppose $qr$ blocks of size $r$ cover all triples of $qr$ points,
+$q\ge4$ an integer. Each pair occurs at least
+$\lceil(qr-2)/(r-2)\rceil=q+1$ times, since
+$(qr-2)/(r-2)=q+2(q-1)/(q^2+q-1)\in(q,q+1)$. Each point occurs at
+least $\lceil(qr-1)(q+1)/(r-1)\rceil=r$ times, since
+$(qr-1)(q+1)/(r-1)=r-(q+1)/(r-1)$; the degree sum is $qr^2$, so
+equality holds everywhere: every point has degree $r$, and for
+each point $x$,
+\[
+\sum_{y\ne x}\bigl(\lambda_{xy}-(q+1)\bigr)
+=r(r-1)-(qr-1)(q+1)=q+1,
+\]
+where $\lambda_{xy}$ is the pair multiplicity. (Fewer than $qr$
+blocks are excluded by the same degree bound.) The blocks through
+$x$ give a Family B link with $m=q$: the sets
+$S_y=\{\text{blocks containing }x,y\}$ are $qr-1$ pairwise
+intersecting subsets of the $r$-set of blocks through $x$,
+$|S_y|=\lambda_{xy}\ge q+1$, each coordinate in exactly
+$r-1=q(q+1)$ of them. By Theorem~\ref{thm:clean} all clean $S_y$
+are lines of one projective plane of order $q$, at most one line
+absent, total clean multiplicity deficit $t+1\le q+2$.
+
+Choose any dirty $S_y$ in the link at $x$ (one exists: total
+excess $q+1>0$); $q+2\le|S_y|\le2q+2$. In its plane there are at
+least three \emph{partial secants}: lines $\ell$ with
+$2\le|\ell\cap S_y|\le q$. Indeed, if $S_y$ contains no line, it
+is not collinear (a line has $q+1<|S_y|$ points), so it contains
+a noncollinear triangle, whose three sides are partial secants
+(a full side would be a contained line). If $S_y$ contains a
+line $L$, take $Y\in S_y\setminus L$ and join it to the $q+1$
+points of $L$; each join meets $S_y$ in at least two points, and
+at most one join is full, since two full joins together with $L$
+form a triangle, with three distinct pairwise intersections and
+no common point. Their union has size
+$3(q+1)-3=3q>2q+2\ge|S_y|$ for $q\ge4$. Hence at least
+$q\ge4$ joins are partial secants.
+
+Those three partial secants account for at least
+$3q-(t+1)\ge2q-2$ clean occurrences $S_z$: each plane line has
+clean multiplicity at most $q$ and the total deficit over all
+lines is $t+1$. For each such $z$ (necessarily $z\ne x$ by
+indexing and $z\ne y$ since $S_z$ is clean and $S_y$ dirty), the
+triple $\{x,y,z\}$ occurs $|S_y\cap S_z|$ times, between $2$ and
+$q$ inclusive. In the link at $z$, the set for $x$ has size
+$\lambda_{zx}=|S_z|=q+1$, so it is clean, hence a plane line
+(Theorem~\ref{thm:clean} at $z$). If the set for $y$ were also
+clean, the two plane lines would meet in $1$ or $q+1$ points,
+whereas their intersection is the triple multiplicity, between
+$2$ and $q$: impossible. Thus $\lambda_{yz}\ge q+2$; each
+distinct such $z$ costs at least one unit of pair excess at $y$,
+whose total is $q+1$. But $2q-2>q+1$ for $q>3$:
+contradiction. Therefore $\C(qr,r,3)\ge qr+1$ for every integer
+$q\ge4$.
+
+For prime powers, the planes of $\PG(3,q)$ number $qr+1$, each of
+size $r$, every triple in a plane: $\C(qr+1,r,3)\le qr+1$. Delete
+one point and pad shrunken blocks to size $r$:
+$\C(qr,r,3)\le qr+1$. Equality follows, proving
+Theorem~\ref{thm:exact}. \qed
+
+\begin{remark}
+The generic $q\ge7$ argument uses the inequality $2(q-2)>q+2$
+twice: the deficiency-$(q+2)$ elimination and the secant bound
+$3\le j\le q-1$. At $q=6$ both are equalities and the
+common-omitted-point step is an equality at $q=5$; the separate
+arguments of Section~\ref{sec:threshold} close $q=4,5,6$. At
+$q=3$ the corresponding margins fail and the case remains open
+(Section~\ref{sec:finite}).
+\end{remark}
+
+\section{The linear case and H-linear}
+\label{sec:linear}
+
+Assume no bad clean pairs. Representatives $R$ are the distinct
+clean sets, pairwise meeting in exactly $1$, multiplicity $\le m$
+each, $h=mr-1-t$ clean occurrences, $2\le t\le q+1$.
+
+\begin{lemma}
+$R\le r$ and $R\ge r-\lfloor(q+2)/m\rfloor$. Hence $m>q+2$
+implies $R=r$; $m\in\{q+1,q+2\}$ implies $R\in\{r-1,r\}$; the
+diagonal $m=q$, $q\ge3$, implies $R\in\{r-1,r\}$; $r-R\le1$ is
+forced for $m>(q+2)/2$.
+\end{lemma}
+\begin{proof}
+$R\le r$ by pair counting. $h\ge mr-q-2$ and $h\le mR$ give
+$m(r-R)\le q+2$.
+\end{proof}
+
+\begin{lemma}[Completion and uniqueness]
+\label{lem:completion}
+For $s=r-R\le q+1$ the representatives complete to a projective
+plane of order $q$, uniquely: the set of $s$ missing lines is
+intrinsic. In the linear case $s\le\lfloor(q+2)/m\rfloor\le q+1$
+for every $m\ge2$, so representatives always complete uniquely.
+Moreover $s\ge2$ forces $2m\le q+1$.
+\end{lemma}
+\begin{proof}
+With $d_p=q+1-\deg_R(p)$: $\sum_pd_p=s(q+1)$; each representative
+$L$ has $\sum_{p\in L}d_p=s$; hence
+$\sum_pd_p(d_p-1)=s(s-1)$. If $1\le s\le q+1$ and no $d_p=1$,
+then $d_p(d_p-1)\ge d_p$ pointwise gives $s(s-1)\ge s(q+1)$,
+impossible; so some $x$ has $d_x=1$, $\deg_R(x)=q$. The $q$
+representatives through $x$ cover $x$ plus $q^2$ further points;
+the uncovered set $U$ has $q$ points and $L=\{x\}\cup U$ meets
+every representative exactly once. Adjoin $L$ and induct on $s$.
+Uniqueness: in any completion the line through a deficiency-one
+point $x$ other than the $q$ representatives must equal
+$\{x\}\cup U$, forced; restrict and induct. Dirty forcing:
+coordinate degree at $p$ gives
+$\sum_{\mathrm{reps}\ni p}(m-\mathrm{mult})
+=\mathrm{ddirty}_p-md_p\ge0$ where $\mathrm{ddirty}_p$ is dirty
+degree; if $s\ge2$ some $d_p\ge2$ (else
+$\sum d_p(d_p-1)=0\ne s(s-1)$), hence
+$2m\le\mathrm{ddirty}_p\le t\le q+1$.
+\end{proof}
+
+Completion and uniqueness in this range are standard
+partial-plane theory, not novel
+\cite{McCarthyVanstone1977,Dow1983}; the proof above is a
+self-contained re-derivation. The project-specific content is the
+application: $s\le\lfloor(q+2)/m\rfloor$ from dirty forcing and
+the H-linear range below. The remaining linear obstruction is
+blocking for multiple missing lines: if $s\ge2$ (forcing
+$2m<q+1$ outside the equality case below), a non-line dirty set
+might miss a missing line. Smallest open cases:
+$(q,m)=(4,2)$, $s\in\{2,3\}$; $(5,2)$, $s=3$; $(7,3)$, $s=3$;
+$(9,4)$, $s=2$. No example is known to us; no blocking proof.
+
+\begin{corollary}[H-linear]
+\label{cor:Hlinear}
+In the linear case, H$(q,m)$ holds for all
+$m\ge\lceil(q+1)/2\rceil$, including the diagonal $q\ge3$ and
+$(3,2)$, $(5,3)$, $(7,4)$, and linear $(2,2)$.
+\end{corollary}
+\begin{proof}
+Representatives always complete uniquely
+(Lemma~\ref{lem:completion}). If $2m>q+1$ then $s\le1$ and
+Theorem~\ref{thm:missing} plus Theorem~\ref{thm:D} apply
+(including the boundary $m=(q+2)/2$, $q$ even). The equality case
+$2m=q+1$ ($q$ odd) also closes: then $s\le2$, and if $s=2$ the
+missing lines meet at $p_0$ with $d_{p_0}=2$,
+$\mathrm{ddirty}_{p_0}\ge2m=q+1\ge t$, so every dirty set
+contains $p_0$; non-line sets meet both missing lines at $p_0$ and
+every representative by occurrence, (B) holds, and
+Theorem~\ref{thm:D} applies.
+\end{proof}
+
+Classification is not exclusion: diagonal exclusion at $q=3$
+still needs bad-pair elimination to reach the linear case, then a
+closing argument.
+
+\section{Large $m$: unconditional classification at
+$m=q+(1/2+o(1))\sqrt q$}
+\label{sec:hlarge}
+
+\begin{theorem}[H-large]
+\label{thm:hlarge}
+Fix an integer $q\ge2$. H$(q,m)$ holds whenever $m$ satisfies the
+covariance condition $C(q,m)$ below, and in particular for
+$m\ge m_0(q)$ with thresholds
+\begin{center}\small
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+$q$ & 2 & 3 & 4 & 5 & 7 & 9 & 11 & 13 & 16 & 25 & 100 & 1000\\
+$m_0(q)$ & \textbf{12} & \textbf{10} & \textbf{10} & \textbf{11} &
+\textbf{13} & \textbf{15} & \textbf{17} & \textbf{19} &
+\textbf{22} & \textbf{31} & \textbf{108} & \textbf{1019}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thresholds are verified by exact-fraction computation
+(reproducibility script \path{h_large_weighted_thresholds.py}
+in the accompanying archive);
+$m_0-1$ fails the sufficient condition, not necessarily H.
+Asymptotically every $m\ge q+(1/2+\varepsilon)\sqrt q$ (fixed
+$\varepsilon>0$) works for large $q$, and
+$m\ge q+\tfrac12\sqrt q+c$ works eventually for every constant
+$c>21/8$; $c=21/8$ is the sharp constant of the present
+accounting, not attained. Structural only: no fixed-$q$ large-$m$
+covering exclusion follows (Section~\ref{sec:star}). If no
+projective plane of order $q$ exists, no such link exists above
+threshold.
+\end{theorem}
+
+\begin{proof}
+\emph{Survivor criterion.} Let $\tau$ be the minimum number of
+clean occurrences whose deletion destroys all bad pairs. If
+$\tau<U:=m(q-1)-q-2$, survivors $h-\tau=mr-1-t-\tau$ exceed
+$m(r-q+1)$ (using $t\le q+1$), so distinct survivors
+(representatives, pairwise meeting once, multiplicity $\le m$)
+number $R\ge r-q+2$, missing $s=r-R\le q-2$. By
+Lemma~\ref{lem:completion} they complete uniquely to a plane.
+Every original clean set $S$ meets every representative line; if
+$S$ were not a plane line it would miss at least $q-1$ plane
+lines: with
+$\mathfrak r=\sum_{L:|S\cap L|\ge1}(|S\cap L|-1)$ and
+$\mathfrak m=\#\{L:S\cap L=\varnothing\}$,
+$\sum_L(|S\cap L|-1)=(q+1)^2-r=q$, so
+$\mathfrak m=\mathfrak r-q$ exactly; choosing a line $L_0$ with
+$\ell=|S\cap L_0|$, $2\le\ell\le q$, $L_0$ contributes $\ell-1$
+to $\mathfrak r$ and connecting lines meeting both $S\cap L_0$
+and $S\setminus L_0$ contribute exactly $\ell(q+1-\ell)$ in total
+(each accounts for $\beta$ of the $\ell(q+1-\ell)$ cross pairs
+and contributes $\beta$), so
+$\mathfrak m\ge(\ell-1)(q+1-\ell)\ge q-1$, sharp. But missed
+lines lie among the $s\le q-2$ missing lines, contradiction.
+Hence the linear case, and Corollary~\ref{cor:Hlinear} (thresholds
+are inside its range) gives H$(q,m)$. It suffices to prove
+$\tau<U$.
+
+\emph{Weighted deletion.} For clean type $A$ let
+$b_A=\sum_{\mathrm{bad}\ B}a_B$ and $w_A=a_Ab_A/(a_A+b_A)$
+($w_A=0$ if $b_A=0$), $W=\sum_Aw_A$. Exponential clocks of rate
+$a_A$, retaining $A$ iff it fires before all bad neighbors, give
+an independent set whose deleted types form a vertex cover of
+expected cost $W$; hence $\tau\le W$ and it suffices to prove
+$W<U$.
+
+\emph{Master inequality.} Ordered bad occurrence pairs contribute
+$a_Aa_B(i-1)(q+1-i)$ per direction to $\Delta$, with
+$(i-1)(q+1-i)\ge q-1$ for $2\le i\le q$; hence
+$\Delta\ge(q-1)\sum_Aa_Ab_A=(q-1)\sum_Aw_A(a_A+b_A)$. Local excess
+at type $A$:
+$q(m-1)+1=q(a_A-1)+\mathrm{Bad}_A+\mathrm{Dirty}_A$ with
+$\mathrm{Bad}_A=\sum_{\mathrm{bad}\ B}a_B(i_{AB}-1)$ and
+$\mathrm{Dirty}_A=\sum_{\mathrm{dirty}\ D}(|A\cap D|-1)
+=\sum_{x\in A}d_x-t\ge0$. Since
+$\mathrm{Bad}_A\le(q-1)b_A$,
+$(q-1)b_A\ge q(m-a_A)+1-\mathrm{Dirty}_A$, so
+$(q-1)(a_A+b_A)\ge qm-a_A+1-\mathrm{Dirty}_A
+\ge(q-1)m+1-\mathrm{Dirty}_A$ ($a_A\le m$). Multiplying by $w_A$
+and summing,
+\begin{equation}
+\Delta\ge((q-1)m+1)W-\sum_Aw_A\mathrm{Dirty}_A. \tag{*}
+\end{equation}
+
+\emph{Covariance dirty bound.} Put $c_x=\sum_{A\ni x}w_A$,
+$\bar c=(q+1)W/r$. For each type $A$,
+$\sum_{x\in A}c_x=\sum_Bw_B|A\cap B|
+=W+\sum_Bw_B(|A\cap B|-1)\le W+qw_A+\mathrm{Bad}_A$
+($B=A$ term $qw_A$; bad $B\ne A$ terms use $w_B\le a_B$; linear
+terms $0$) $=W+qw_A+q(m-a_A)+1-\mathrm{Dirty}_A\le W+qm+1$, using
+$w_A\le a_A$. Hence
+$\sum_xc_x^2=\sum_Aw_A\sum_{x\in A}c_x\le W^2+(qm+1)W$ and
+\[
+\sum_x(c_x-\bar c)^2\le(qm+1)W-qW^2/r=:g(W),
+\]
+in particular $g(W)\ge0$ for the actual $W$. Centering
+$\sum_Aw_A\mathrm{Dirty}_A=\sum_xd_xc_x-tW$ with
+$\bar d=(t+1)(q+1)/r$ turns $(*)$ into
+$\Delta\ge K_tW-\sum_x(d_x-\bar d)(c_x-\bar c)$ with
+$K_t=(q-1)m-q(t+1)/r$ exactly. Cauchy--Schwarz and
+$D:=\sum_x(d_x-\bar d)^2$ give $\Delta\ge K_tW-\sqrt{D\,g(W)}$.
+Writing $S=(t+1)(q+1)$, we have
+$D=\sum d_x^2-S^2/r\le tS-S^2/r$ since $0\le d_x\le t$.
+The right side is $(q+1)(t+1)(q^2t-q-1)/r$, increasing for
+$t\ge2$. At $t=q+1$ this gives $D\le(q+1)^2(q+2)(q^2-1)/r$.
+Also $K_t$ decreases in $t$,
+the $\Delta$ bound $q(t+1)(r-t-1)$ increases, and the allowance
+$m(q-1)-t-1$ decreases. These monotone bounds hold simultaneously. For the tabulated
+orders, the accompanying script also checks that optimizing
+separately over each $t$ gives no threshold improvement. We therefore use the worst case $t=q+1$
+throughout. Write $K=(q-1)m-q(q+2)/r$, $D$ for the displayed
+maximum, and $f(W)=KW-\sqrt{D\,g(W)}$; then $\Delta\ge f(W)$.
+
+\emph{Monotonicity and condition $C(q,m)$.} $g$ is a concave
+quadratic, so $f$ is convex where $g>0$. Condition $C(q,m)$ is:
+$U>0$, $K>0$, $g(U)>0$, $KU>\Delta_{\max}$,
+$(KU-\Delta_{\max})^2>D\,g(U)$ (i.e.\ $f(U)>\Delta_{\max}$), and
+$g'(U)\le0$ or $4K^2g(U)\ge D\,g'(U)^2$ (i.e.\ $f'(U)\ge0$). Then
+$W<U$: otherwise actual $W\ge U$ with $g(W)\ge0$, convexity and
+$f'(U)\ge0$ give $\Delta\ge f(W)\ge f(U)>\Delta_{\max}\ge\Delta$,
+contradiction. Hence $\tau\le W<U$ and the survivor criterion
+applies. Exact-fraction computation gives the covariance row of
+the table, and persistence for all $m\ge m_0$ by
+shifted-polynomial coefficient positivity for $F(m)=f_m(U_m)$ and
+the $f'(U)\ge0$ condition.
+
+\emph{Asymptotics and method barrier.} At $m=q+\alpha\sqrt q$,
+$f(U)-\Delta_{\max}=(2\alpha-1)q^{7/2}
++(\alpha^2-\alpha-5)q^3+O(q^{5/2})$ and $f'(U)>0$ eventually, so
+$C(q,m)$ holds eventually iff $\alpha>1/2$ within this accounting.
+At $m=q+\tfrac12\sqrt q+c$,
+$f(U)-\Delta_{\max}=(2c-21/4)q^3-\tfrac52q^{5/2}+O(q^2)$, so
+$c>21/8$ works eventually, $c<21/8$ fails, and $c=21/8$ fails by
+the next term. This barrier is internal to the present
+inequalities (separate $D$/$\Delta$/Cauchy--Schwarz maxima, whose
+equality conditions need not hold simultaneously), not a lower
+bound on H$(q,m)$.
+\end{proof}
+
+\section{Finite cases}
+\label{sec:finite}
+
+\subsection{H$(2,2)$ is false}
+
+Link parameters: $13$ subsets of a $7$-set, sizes $\ge3$, excess
+$3$, coordinate degree $6$, pairwise intersecting. The following
+is such a link (3-sets, then 4-sets):
+\texttt{012 013 236 056 056 125 146 236 024 146} and
+\texttt{0345 2345 1345}. Sizes $10\times3+3\times4$, every
+coordinate degree $6$, pairwise intersecting (direct verification).
+But $|012\cap013|=2$, while Fano lines meet in $1$; clean 3-sets
+would have to be Fano lines if the link were plane-based. So
+H$(2,2)$ fails. This link does not yield a $14$-block covering;
+$\C(14,7,3)=15$ is recorded exact in the frozen repository
+(Section~\ref{sec:bounds}) by other means. The covariance criterion in Section~\ref{sec:hlarge}
+gives H$(2,m)$ for $m\ge12$ and is silent for $3\le m\le11$.
+
+\subsection{The cases $(3,2)$ and $(3,3)$}
+
+The parameters $(q,m)=(3,2)$ give $(v,k)=(26,9)$. No claim about
+$\C(26,9,3)$ is made or used here.
+
+For $(q,m)=(3,3)$ the link consists of $38$ pairwise intersecting
+subsets of a $13$-set, sizes $\ge4$, excess $4$, coordinate degree
+$12$. The linear case is covered by Corollary~\ref{cor:Hlinear}.
+Whether every such link is plane-based, i.e.\ H$(3,3)$, remains
+open; H$(3,3)$ would imply $\C(39,13,3)=40$ by the rigidity and
+star arguments (Appendix~\ref{sec:star}), and an explicit
+$40$-block construction is readily checked to cover all
+$\binom{39}{3}=9139$ triples, but exactness of $\C(39,13,3)$ is
+\textbf{not claimed} here. The converse implication, from
+exclusion of a $39$-block covering to the abstract link
+classification H$(3,3)$, is not established.
+
+\subsection{Dated repository bounds}
+\label{sec:bounds}
+
+Frozen La Jolla Coverings Repository v1.2 \cite{Gordon2026}
+(database frozen after 1 March 2026; successor
+coveringrepository.com tracks later improvements; post-freeze
+lower-bound changes were not retrieved for this paper). Frozen cells, read 21 December 2026:
+$\C(39,13,3)$ LB $39$/UB $40$; $\C(36,12,3)$ $39/40$;
+$\C(63,16,3)$ $83/84$; $\C(84,21,3)$ $84/85$ in the frozen data,
+now exact at $85$ by Theorem~\ref{thm:exact}; $\C(14,7,3)$
+$15/15$ exact (with one anomalous 1996 entry ``$14$'' that cannot
+be a valid construction if LB $15$ is correct; LB provenance not
+identified); $\C(26,9,3)$ $38/39$; exact parents
+$\C(40,13,3)=40$, $\C(85,21,3)=85$. No cell above $v=85$ on the
+diagonal is in the frozen data ($k\le25$), consistent with
+Theorem~\ref{thm:exact}; the cells $(155,31)$ and above lie
+outside the repository range $v<100$, $k\le25$, so no dated
+repository bound exists there to recheck.
+
+\section{Literature and novelty assessment}
+\label{sec:literature}
+
+Sch\"onheim \cite{Schonheim1964} defined admissible coverings;
+equality-case analysis is classical. The Hanani refinement is a
+$t=2$ result and does not apply here; on the diagonal $k=r$ divides $v=qr$.
+For background on classical covering bounds see
+\cite{MillsMullin1992,GordonStinson}. Horsley--Singh \cite{HorsleySingh2018}
+higher-incidence bounds evaluate to exactly the Sch\"onheim bound
+at the diagonal cases $q=2,3,4$ checked here ($14$, $39$, $84$)
+and below it at $(26,9,3)$ ($37<38$); no claim is made about their
+general-$q$ diagonal value. De Caen's bound \cite{deCaen1983} is
+far weaker at these parameters. In the present family $k$ grows with $v$.
+
+Closest methodological prior art: Gippini Requeijo
+\cite{Gippini2026} gives a general minimum-degree-link reduction
+settling $25$ covering numbers by certified link enumeration,
+only in cells with $L-r\le4$; the present diagonal has $L-r$
+growing with $q$ and is far outside that regime. Celaya
+\cite{Celaya2026} excludes Sch\"onheim equality for $\C(16,5,3)$
+via excess rigidity plus the Allston--Buskens--Stanton
+\cite{ABS1988} classification of minimum $(15,4,2)$ coverings.
+The link-classification strategy in general is therefore not
+claimed. Blocking-set pair counting parallels Bruen
+\cite{Bruen1971}; Theorem~\ref{thm:D} is claimed, if at all, only
+in its narrow master-equation/deficient-line form. Partial-plane
+completion and uniqueness are standard
+\cite{McCarthyVanstone1977,Dow1983} and no novelty is claimed
+for them.
+
+To the author's knowledge, based on a literature search conducted
+in December 2026 covering the handbook chapter of Gordon and
+Stinson \cite{GordonStinson} (author copy), the frozen La Jolla
+Covering Repository (version 1.2) \cite{Gordon2026}, arXiv and
+other publicly indexed preprints, and the classical lower bounds
+of Sch\"onheim, Hanani, Mills--Mullin, de Caen, and
+Horsley--Singh, no prior statement of the exact values
+$\C(q(q^2+q+1),q^2+q+1,3)=q(q^2+q+1)+1$ for prime powers $q\ge4$,
+or of the accompanying link classification for $m\ge q$, was
+located. Priority is not claimed:
+MathSciNet and zbMATH were not searched directly, and the full
+text of Mills and Mullin (1992) was not accessible.
+
+\section{Open problems}
+\label{sec:open}
+
+\begin{enumerate}
+\item Diagonal $q=3$: $\C(39,13,3)=40$ would follow from
+H$(3,3)$ (sufficient, not known necessary); H$(3,3)$ is open (Section~\ref{sec:finite}).
+\item H$(q,m)$ for $2\le m<q$, $q\ge3$ (conjectured in general;
+the case $(3,2)$ is not treated here).
+\item Multiple-missing-line blocking in the linear case, $s\ge2$,
+$2m<q+1$ (completion itself is standard and always holds).
+\item Fixed-$q$ large-$m$ closing where classification holds but
+star/cut margins fail.
+\item Sharpen the covariance estimate for $q=2,3$. Its sufficient
+thresholds are $12$ and $10$, respectively (for $q\ge4$ the diagonal range is now
+closed by Theorem~\ref{thm:clean}).
+
+\end{enumerate}
+
+\appendix
+\section{Star, cut, and conditional exclusion (conditional machinery)}
+\label{sec:star}
+
+Assume H$(q,m)$ at every regular point of a hypothetical
+Sch\"onheim-equality Family B covering. At regular $x$ with
+deficient line $L_0$, for each extra incidence $r\in L_0$ let
+$p_r$ be the link point whose set carries it ($p_r$ may repeat
+under concentration), $\sigma=\#\{r:p_r\text{ regular}\}$ counted
+with multiplicity; then $\sigma=eIn(x)$.
+
+\begin{lemma}[Star bound]
+$\sigma(mq-q-1)\le h\le E_{\mathrm{deg}}$, with a bonus: if a
+deficient-line point $w$ is regular and
+$k_r:=\mathrm{pairExc}(x,p_r)=1$, that star inequality improves
+by $1$. Concentration only strengthens the bound.
+\end{lemma}
+\begin{proof}
+Let $A_r$ be link points whose base line meets $L_0$ at $r$, $r$
+itself excluded by base-line convention; $|A_r|=mq$ ($q$ lines
+through $r$ besides $L_0$, multiplicity $m$ each), and the $A_r$
+partition the non-deficient link points. Write $x_r$ for the number of exceptional points in $A_r$ and
+$n_r$ for the number of regular points $u\in A_r$ with
+$\mathrm{pairExc}(x,u)\ge1$; thus $\sum_r x_r\le h$ and
+$\sum_r n_r\le eIn(x)=\sigma$. For regular $u\in A_r$ with
+$\mathrm{pairExc}(x,u)=0$, $S_u$ is its base line through $r$; $S_{p_r}$ meets it
+in $r$ (the extra) and in the unique base-line intersection
+$\ne r$, with no extras off $L_0$ --- even under concentrated
+extras, since all extras of $S_{p_r}$ lie on $L_0$ and
+$S_u\cap L_0=\{r\}$. So $|S_u\cap S_{p_r}|=2$, triple multiplicity
+$2$. If $\mathrm{pairExc}(u,p_r)=0$, classification at $u$ would
+force clean lines meeting in $1$ or $q+1$ points, contradiction;
+hence $\mathrm{pairExc}(u,p_r)\ge1$. Same for regular
+deficient-line $w$ when $k_r=1$ ($S_w=L_0$ meets $S_{p_r}$ in
+exactly $2$ points); the bonus is withheld when $k_r>1$. Counting
+against $\mathrm{pointExc}(p_r)=q+1$ for regular $p_r$ gives
+per-$r$ inequalities; summing, $\sum x_r\le h$ (exceptional points
+in the $A_r$) and $\sum n_r\le eIn(x)=\sigma$ (regular points
+with $\mathrm{pairExc}(x,\cdot)\ge1$), yielding
+$\sigma(mq-q-1)+\sum(k_r-1)+\text{bonus}\le h$ with
+$\sum(k_r-1)=\sum_ye_y(e_y-1)\ge0$.
+\end{proof}
+
+The weaker line-based classification therefore suffices for
+star/cut; no step assumes one extra per dirty set.
+
+\begin{theorem}[Conditional exclusion]
+Sch\"onheim equality is impossible under H$(q,m)$ whenever, with
+$\sigma_{\max}$ from the star bound,
+$(v-E_{\mathrm{deg}})(q+1-\sigma_{\max})
+>E_{\mathrm{deg}}(q+1)+(k-1)E_{\mathrm{deg}}$
+(Lemma~\ref{lem:cut} at worst $h=E_{\mathrm{deg}}$). On the
+diagonal $m=q$: $E_{\mathrm{deg}}=0$, $h=0$, $\sigma=q+1$, and
+the star bound gives $(q+1)(q^2-q-1)\le0$, false for $q\ge2$. So
+H$(q,q)$ excludes diagonal equality for every $q\ge2$ (prime
+power not needed for exclusion; it is needed for the matching
+construction). For $q\ge4$ the direct argument of Section~\ref{sec:diagonal}
+is used instead; this appendix is not needed for
+Theorem~\ref{thm:exact}.
+\end{theorem}
+
+Scaling: $E_{\mathrm{deg}}=(-vr)\bmod k$. Fixed $m$,
+$q\to\infty$: star/cut closes eventually under H. Fixed $q$,
+$m\to\infty$: it fails eventually ($E_{\mathrm{deg}}=\Theta(m)$,
+cut supply $\Theta(m^2)$, demand $O(m)$) --- H-large
+classification at fixed $q$ excludes nothing. Proportional
+$m=cq$: the diagonal is saved by $E_{\mathrm{deg}}=0$, not by
+scaling.
+
+
+\section*{Author contribution, AI use and verification status}
+James Sealtiel directed the project, selected research priorities and
+set the scope of the manuscript. ChatGPT (Astra) and Muse developed
+the proposed mathematical arguments, including the central proof
+and the small-order cases. These systems also drafted the text,
+generated the checking scripts, searched the literature and reviewed
+the arguments. The author has not independently verified the proofs.
+The computational checks cover selected identities, inequalities and
+examples. They do not establish the full theorem. No independent
+human peer review has taken place. The results are presented for
+critical examination.
+
+\begin{thebibliography}{99}
+\bibitem{Schonheim1964} J. Sch\"onheim, On coverings,
+\emph{Pacific J. Math.} 14(4) (1964), 1405--1411.
+DOI 10.2140/pjm.1964.14.1405.
+\bibitem{HorsleySingh2018} D. Horsley, R. Singh, New lower bounds
+for $t$-coverings, \emph{J. Combin. Des.} 26(8) (2018), 369--386.
+arXiv:1706.06825. DOI 10.1002/jcd.21591.
+\bibitem{deCaen1983} D. de Caen, Extension of a theorem of Moon
+and Moser on complete subgraphs, \emph{Ars Combin.} 16 (1983),
+5--10.
+\bibitem{McCarthyVanstone1977} D. McCarthy, S. A. Vanstone,
+Embedding $(r,1)$-designs in finite projective planes,
+\emph{Discrete Math.} 19 (1977), 67--76.
+DOI 10.1016/0012-365X(77)90120-0.
+\bibitem{Dow1983} S. J. Dow, An improved bound for extending
+partial projective planes, \emph{Discrete Math.} 45 (1983),
+199--207. DOI 10.1016/0012-365X(83)90036-5.
+\bibitem{Bruen1971} A. A. Bruen, Blocking sets in finite
+projective planes, \emph{SIAM J. Appl. Math.} 21 (1971),
+380--392. DOI 10.1137/0121041.
+\bibitem{ABS1988} J. L. Allston, R. W. Buskens, R. G. Stanton, An
+examination of the non-isomorphic solutions to a problem in
+covering designs on fifteen points,
+\emph{J. Combin. Math. Combin. Comput.} 4 (1988), 189--206.
+\bibitem{Gippini2026} A. Gippini Requeijo, Links of minimum degree
+and exact covering numbers, arXiv:2610.31696 (21 October 2026).
+\bibitem{Celaya2026} C. B. Celaya, The covering number
+$\C(16,5,3)$ is at least 62, preprint (October 2026); dataset
+DOI 10.5281/zenodo.23191655.
+\bibitem{Gordon2026} D. Gordon, La Jolla Coverings Repository,
+version 1.2, 24 April 2026, Zenodo DOI 10.5281/zenodo.19735294;
+successor coveringrepository.com.
+\bibitem{GordonStinson} D. M. Gordon, D. R. Stinson, Coverings,
+in \emph{Handbook of Combinatorial Designs}, 2nd ed.,
+Chapman \& Hall/CRC, 2007, pp.\ 365--372.
+\bibitem{MillsMullin1992} W. H. Mills, R. C. Mullin, Coverings
+and packings, in \emph{Contemporary Design Theory: A Collection
+of Surveys}, J. H. Dinitz and D. R. Stinson, eds., Wiley, 1992,
+pp.\ 371--399.
+\end{thebibliography}
+
+\end{document}

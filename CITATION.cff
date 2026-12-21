@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the research draft."
+title: "A proposed formula for triple covering numbers and projective-plane links in Schönheim-tight coverings"
+authors:
+  - family-names: "Sealtiel"
+    given-names: "James"
+    affiliation: "Independent Researcher, New York, USA"
+keywords: [covering design, Schönheim bound, triple covering, projective plane]
